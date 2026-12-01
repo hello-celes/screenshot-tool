@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页截图工具 · Ctrl + Shift + Z</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======== 演示内容（可整段删掉，换成你自己的页面） ======== -->
+<div class="demo-wrap">
+  <h1 class="demo-title">网页截图工具</h1>
+  <p class="demo-sub">按下 <span class="demo-kbd">Ctrl</span> + <span class="demo-kbd">Shift</span> + <span class="demo-kbd">Z</span> 开始截图</p >
+
+  <div class="demo-card">
+    <h3>① 选择区域</h3>
+    <p>顶部工具条可切换「矩形 / 圆形 / 自由套索」三种模式，按住鼠标左键拖拽即可圈选，按 Esc 取消。</p >
+  </div>
+  <div class="demo-card">
+    <h3>② 拖动截图</h3>
+    <p>生成的截图可以用鼠标随意拖动。鼠标移上去会出现操作条。</p >
+  </div>
+  <div class="demo-card">
+    <h3>③ 固定到页面</h3>
+    <p>点击 <b>📌 固定</b>，截图就会钉在当前页面位置上，滚动页面时跟着页面一起移动；再点一次可取消固定。</p >
+  </div>
+  <div class="demo-card">
+    <h3>④ 不会自动保存</h3>
+    <p>截图只存在于页面中，不会自动下载或上传，刷新页面即消失。点 <b>✕</b> 可随时关闭。</p >
+  </div>
+  <div class="demo-card">
+    <h3>滚动测试区</h3>
+    <p>往下滚动，试试固定住的截图是否会跟着页面一起移动。</p >
+  </div>
+  <div class="demo-card"><h3>更多内容</h3><p>1</p ></div>
+  <div class="demo-card"><h3>更多内容</h3><p>2</p ></div>
+  <div class="demo-card"><h3>更多内容</h3><p>3</p ></div>
+  <div class="demo-card"><h3>更多内容</h3><p>4</p ></div>
+  <div class="demo-card"><h3>更多内容</h3><p>5</p ></div>
+</div>
+
+<!-- html2canvas：负责把网页渲染成 canvas -->
+<script src="html2canvas.min.js"></script>
+<script src="screenshot.js"></script>
+</body>
+</html> 
