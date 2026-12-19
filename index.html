@@ -3,12 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>网页截图工具 · Ctrl + Shift + Z</title>
+<title>网页截图 + 全屏贴图画板</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ======== 演示内容（可整段删掉，换成你自己的页面） ======== -->
+<!-- ==================== 顶部提示条 ==================== -->
+<div class="top-tip">
+  <h1>📋 全屏贴图画板</h1>
+  <p>按 <b>Ctrl + V</b> 粘贴任意图片（不压缩） | 按 <b>Ctrl + Shift + Z</b> 截取当前网页</p >
+</div>
+
+<!-- ==================== 演示内容（可整段删掉，换成你自己的页面） ==================== -->
 <div class="demo-wrap">
   <h1 class="demo-title">网页截图工具</h1>
   <p class="demo-sub">按下 <span class="demo-kbd">Ctrl</span> + <span class="demo-kbd">Shift</span> + <span class="demo-kbd">Z</span> 开始截图</p >
@@ -30,8 +36,12 @@
     <p>截图只存在于页面中，不会自动下载或上传，刷新页面即消失。点 <b>✕</b> 可随时关闭。</p >
   </div>
   <div class="demo-card">
+    <h3>⑤ 粘贴图片</h3>
+    <p>按 <b>Ctrl + V</b> 可把剪贴板里的图片直接贴到页面上，支持拖动、滚轮缩放、锁定和删除。</p >
+  </div>
+  <div class="demo-card">
     <h3>滚动测试区</h3>
-    <p>往下滚动，试试固定住的截图是否会跟着页面一起移动。</p >
+    <p>往下滚动，试试固定住的截图 / 贴图是否会跟着页面一起移动。</p >
   </div>
   <div class="demo-card"><h3>更多内容</h3><p>1</p ></div>
   <div class="demo-card"><h3>更多内容</h3><p>2</p ></div>
@@ -40,8 +50,17 @@
   <div class="demo-card"><h3>更多内容</h3><p>5</p ></div>
 </div>
 
+<!-- ==================== 脚本 ==================== -->
 <!-- html2canvas：负责把网页渲染成 canvas -->
 <script src="html2canvas.min.js"></script>
+<!-- 如果本地没有 html2canvas.min.js，把上面那行换成下面的 CDN 地址：
+     https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js -->
+
+<!-- 截图工具核心逻辑 -->
 <script src="screenshot.js"></script>
+<!-- 粘贴图片画板（新增） -->
+<script src="paste-image.js"></script>
+
 </body>
+</html>
 </html> 
