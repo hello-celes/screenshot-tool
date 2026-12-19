@@ -1,141 +1,146 @@
-/* ============ 演示页面样式（可删除） ============ */
+/* 基础重置 */
 * { box-sizing: border-box; }
 body {
-  margin: 0;
-  font: 15px/1.75 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  color: #1f2937;
-  background: linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
-  min-height: 240vh;
-}
-.demo-wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 120px; }
-.demo-title { font-size: 28px; font-weight: 700; margin: 0 0 8px; }
-.demo-sub { color: #6b7280; margin: 0 0 32px; }
-.demo-card {
-  background: #fff; border-radius: 14px; padding: 22px 24px; margin-bottom: 18px;
-  box-shadow: 0 2px 12px rgba(16, 24, 40, .06), 0 0 0 1px rgba(16, 24, 40, .04);
-}
-.demo-card h3 { margin: 0 0 8px; font-size: 17px; }
-.demo-card p { margin: 0; color: #4b5563; }
-.demo-kbd {
-  display: inline-block; padding: 2px 8px; border-radius: 6px;
-  background: #111827; color: #fff; font-size: 13px; font-family: ui-monospace, monospace;
-}
-
-/* ============ 截图工具核心样式 ============ */
-
-/* --- 选择阶段的遮罩层 --- */
-.shot-overlay {
-  position: fixed; left: 0; top: 0;
-  z-index: 2147483002;
-  overflow: hidden;
-  cursor: crosshair;
+  margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden;
+  background-color: #1e1e24;
+  background-image: radial-gradient(#3a3a44 1px, transparent 1px);
+  background-size: 20px 20px;
   font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
   user-select: none;
+}
+
+/* 顶部提示 */
+.top-tip {
+  position: fixed; top: 20px; left: 20px; z-index: 10;
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px);
+  padding: 12px 20px; border-radius: 12px; color: #fff;
+  pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.top-tip h1 { margin: 0 0 4px; font-size: 18px; }
+.top-tip p { margin: 0; font-size: 13px; color: #aaa; }
+.top-tip b { color: #22d3ee; }
+
+/* ============ 截图/贴图核心样式 ============ */
+.shot-overlay {
+  position: fixed; left: 0; top: 0; z-index: 2147483002;
+  overflow: hidden; cursor: crosshair; user-select: none;
 }
 .shot-snapshot { position: absolute; left: 0; top: 0; display: block; }
 .shot-mask     { position: absolute; left: 0; top: 0; display: block; }
 
-/* --- 顶部工具条 --- */
+/* 截图主工具条 */
 .shot-tools {
   position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 6px;
-  padding: 7px; border-radius: 12px;
-  background: rgba(17, 20, 28, .88);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, .35);
-  cursor: default;
+  display: flex; align-items: center; gap: 6px; padding: 7px; border-radius: 12px;
+  background: rgba(17, 20, 28, .88); backdrop-filter: blur(10px);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .35); cursor: default;
 }
 .shot-tools button {
-  all: unset;
-  padding: 7px 14px; border-radius: 8px;
-  font-size: 13px; font-weight: 500; color: #d5dae3;
-  cursor: pointer; transition: background .15s, color .15s;
-  white-space: nowrap;
+  all: unset; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  color: #d5dae3; cursor: pointer; transition: background .15s, color .15s; white-space: nowrap;
 }
 .shot-tools button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
 .shot-tools button.active { background: #22d3ee; color: #062a33; }
-.shot-tools .shot-tip {
-  padding: 0 10px 0 6px; font-size: 12px; color: #8b93a1; white-space: nowrap;
-}
+.shot-tools .shot-tip { padding: 0 10px 0 6px; font-size: 12px; color: #8b93a1; white-space: nowrap; }
 
-/* --- 尺寸标签 --- */
+/* 独立分离的 AI 取消按钮 */
+#btn-cancel-ai {
+  background: rgba(239, 68, 68, 0.15); color: #fca5a5;
+  font-weight: bold; margin-right: 8px; transition: all 0.2s;
+}
+#btn-cancel-ai:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
+#btn-cancel-ai.hidden { display: none !important; }
+
+/* 尺寸标签 */
 .shot-size {
-  position: absolute; display: none;
-  transform: translate(-50%, 0);
-  padding: 3px 9px; border-radius: 6px;
-  background: #22d3ee; color: #062a33;
-  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
-  pointer-events: none; white-space: nowrap;
+  position: absolute; display: none; transform: translate(-50%, 0); padding: 3px 9px; border-radius: 6px;
+  background: #22d3ee; color: #062a33; font-size: 12px; font-weight: 700; pointer-events: none;
 }
 
-/* --- 已生成的截图 --- */
+/* 生成的图片元素 */
 .shot-item {
-  position: fixed;
-  border-radius: 5px;
-  cursor: move;
-  touch-action: none;
-  user-select: none;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, .28), 0 0 0 1px rgba(255, 255, 255, .18);
-  transition: box-shadow .16s ease;
-  will-change: left, top;
+  position: fixed; border-radius: 4px; cursor: move; touch-action: none; user-select: none;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: box-shadow .16s ease; will-change: left, top;
+  background: transparent;
 }
-.shot-item:hover {
-  box-shadow: 0 12px 38px rgba(0, 0, 0, .4), 0 0 0 2px #22d3ee;
-}
+.shot-item:hover { box-shadow: 0 12px 38px rgba(0, 0, 0, .5), 0 0 0 2px #22d3ee; }
 .shot-item.dragging { cursor: grabbing; }
-.shot-item.pinned {
-  box-shadow: 0 6px 22px rgba(0, 0, 0, .28), 0 0 0 2px #34d399;
-}
-.shot-item.pinned:hover {
-  box-shadow: 0 12px 38px rgba(0, 0, 0, .4), 0 0 0 2px #34d399;
-}
-.shot-img {
-  display: block; width: 100%; height: 100%;
-  border-radius: inherit; pointer-events: none;
-}
+.shot-item.pinned { box-shadow: 0 6px 22px rgba(0, 0, 0, .4), 0 0 0 2px #34d399; }
+.shot-img { display: block; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
 
-/* --- 截图上的悬浮操作条 --- */
+/* 画布（标注层） */
+.draw-canvas {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  border-radius: inherit; z-index: 2;
+}
+/* 在编辑模式下，画布接管鼠标事件 */
+.shot-item.editing .draw-canvas { cursor: crosshair; pointer-events: auto; }
+.shot-item.editing { cursor: default; } /* 编辑时不让拖拽 */
+.shot-item.editing:hover { box-shadow: 0 0 0 2px #fbbf24; } /* 编辑时变成黄色边框 */
+
+/* 悬浮操作条 */
 .shot-bar {
-  position: absolute; top: 6px; right: 6px;
-  display: flex; align-items: center; gap: 5px;
-  padding: 4px; border-radius: 9px;
-  background: rgba(17, 20, 28, .82);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  opacity: 0; pointer-events: none;
-  transform: translateY(-4px);
-  transition: opacity .16s ease, transform .16s ease;
-  cursor: default;
+  position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 5px;
+  padding: 4px; border-radius: 9px; background: rgba(17, 20, 28, .82);
+  backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transform: translateY(-4px);
+  transition: opacity .16s ease, transform .16s ease; cursor: default; z-index: 10;
 }
 .shot-item:hover .shot-bar { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.shot-item.editing .shot-bar { opacity: 0; pointer-events: none; } /* 编辑时隐藏普通操作条 */
 
 .shot-btn {
-  all: unset;
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 5px 10px; border-radius: 7px;
-  font-size: 12px; font-weight: 600; color: #e6eaf1;
-  cursor: pointer; white-space: nowrap;
-  transition: background .14s, color .14s;
+  all: unset; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 7px;
+  font-size: 12px; font-weight: 600; color: #e6eaf1; cursor: pointer; white-space: nowrap; transition: background .14s;
 }
 .shot-btn:hover { background: rgba(255, 255, 255, .14); }
 .shot-btn.close { padding: 5px 8px; color: #ff9b9b; }
 .shot-btn.close:hover { background: rgba(255, 90, 90, .22); color: #fff; }
-.shot-item.pinned .shot-btn.pin { color: #6ee7b7; }
 
-/* --- 加载提示 --- */
+/* ============ 标注工具栏 (画笔/文字/橡皮) ============ */
+.draw-toolbar {
+  position: absolute; top: -50px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px;
+  background: rgba(17, 20, 28, .95); backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5); z-index: 20; white-space: nowrap;
+}
+.draw-toolbar.hidden { display: none; }
+.draw-toolbar button {
+  all: unset; padding: 6px 10px; border-radius: 6px; font-size: 13px; color: #d5dae3;
+  cursor: pointer; transition: all 0.15s;
+}
+.draw-toolbar button:hover { background: rgba(255, 255, 255, .1); }
+.draw-toolbar button.active { background: #fbbf24; color: #000; font-weight: bold; }
+
+/* 颜色选择器 */
+.draw-toolbar input[type="color"] {
+  appearance: none;          /* 标准属性，放在前面 */
+  -webkit-appearance: none;  /* 兼容老版本 Chrome/Safari */
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+}
+.draw-toolbar input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.draw-toolbar input[type="color"]::-webkit-color-swatch { border: 2px solid #fff; border-radius: 50%; }
+
+/* 临时文字输入框 */
+.text-input {
+  position: absolute; z-index: 30; background: rgba(0,0,0,0.7); border: 1px dashed #fbbf24;
+  color: #fff; font-size: 16px; padding: 4px; outline: none; min-width: 100px;
+}
+
+/* 加载提示 */
 .shot-loading {
-  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  z-index: 2147483003;
-  display: flex; align-items: center; gap: 10px;
-  padding: 14px 24px; border-radius: 12px;
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2147483003;
+  display: flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 12px;
   background: rgba(17, 20, 28, .9); color: #fff; font-size: 14px;
-  font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
-  box-shadow: 0 14px 44px rgba(0, 0, 0, .4);
-  pointer-events: none;
 }
 .shot-loading .spinner {
-  width: 16px; height: 16px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, .3);
-  border-top-color: #22d3ee;
-  animation: shot-spin .7s linear infinite;
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .3);
+  border-top-color: #22d3ee; animation: shot-spin .7s linear infinite;
 }
 @keyframes shot-spin { to { transform: rotate(360deg); } }
